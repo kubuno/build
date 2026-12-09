@@ -87,6 +87,8 @@ bash ../_tools/deploy_local.sh build       # fast local rebuild + restart (after
 > - **Rust** - shared crates via tagged git dependencies (`kubuno-seccomp`, `kubuno-drive`).
 > - **Frontend** - `@kubuno/sdk`, `@ui`, `@kubuno/drive` from the `@kubuno` npm scope, resolved by the host at runtime.
 
+**Visual Studio.** Open `Kubuno.Build.slnx` in Visual Studio Community: it lists the Rust server (`server/Kubuno.Build.Server.rsproj`, built through the Kubuno Rust SDK) and the web frontend (`web/Kubuno.Build.Web.esproj`), the server building after the web bundle. The Kubuno Visual Studio extension (repository `vskubuno`) provides the Rust project support. The command-line workflow above works unchanged.
+
 ## 🧰 Tech stack
 
 Rust 2021 · Axum 0.7 · Tokio · SQLx 0.8 (PostgreSQL 16) - React 19 · TypeScript · Vite · Three.js (WebGL).
