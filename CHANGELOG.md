@@ -44,6 +44,7 @@ number at release time, and CI publishes that section as the GitHub Release note
 
 
 ### Fixed
+- The module now sends its drive calls through the core IPC relay instead of the drive module port (which answered 404 to every file call). The obsolete `core.files_url` setting is removed.
 - `build_kbpkg.sh` no longer fails on Windows (Git Bash) with "Système non pris en charge : Windows_NT": the `OS` environment variable that Windows sets is now recognised (as are MINGW/MSYS/Cygwin `uname` values) and maps to the `windows` target.
 
 - **The package could not be built where `zip` is absent.** The Windows job of

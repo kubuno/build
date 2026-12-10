@@ -1,5 +1,5 @@
 use anyhow::{Context, Result};
-use kubuno_build::{config::Settings, files_client::FilesClient, router, state::AppState, SCHEMA};
+use kubuno_build::{config::Settings, router, state::AppState, SCHEMA};
 use reqwest::Client;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -169,10 +169,7 @@ async fn main() -> Result<()> {
         .build()
         .context("Création du client HTTP")?;
 
-    let files_client = FilesClient::new(
-        settings.core.files_url.clone(),
-        settings.core.internal_secret.clone(),
-    );
+    let files_client = settings.core.files_client();
 
     // Instance settings: compiled defaults, then one read from the core so the
     // first requests already see the administrator's ceiling rather than the

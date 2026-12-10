@@ -19,8 +19,18 @@ pub struct ServerSettings {
 pub struct CoreSettings {
     pub url:             String,
     pub internal_secret: String,
-    /// Base URL of the files (drive) module - document content lives there.
-    pub files_url:       String,
+}
+
+impl CoreSettings {
+    /// The client of the `drive` module, which stores this module's files.
+    ///
+    /// It is given the **core's** URL: every call goes to the core's IPC relay
+    /// (`/internal/ipc/drive/...`), which authenticates this module's internal
+    /// secret, swaps in `drive`'s own and forwards the request. Handing the client
+    /// `drive`'s own URL sent every call to a route that does not exist there (404).
+    pub fn files_client(&self) -> crate::files_client::FilesClient {
+        crate::files_client::FilesClient::new(self.url.clone(), self.internal_secret.clone())
+    }
 }
 
 /// The `[database]` section is owned by kubuno-db: which of its fields matter
@@ -48,7 +58,6 @@ impl Settings {
             .set_default("server.port", 3124)?
             .set_default("core.url", "http://127.0.0.1:8080")?
             .set_default("core.internal_secret", "")?
-            .set_default("core.files_url", "http://127.0.0.1:3101")?
             .set_default("database.max_connections", 10u64)?
             .set_default("database.min_connections", 1u64)?
             .set_default("database.connect_timeout", 10u64)?
